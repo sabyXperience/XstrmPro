@@ -27,11 +27,14 @@ XstrmPro ne fournit aucune chaîne : il lit ton propre abonnement (Xtream Codes 
 
 **3. Autoriser Downloader** : **Paramètres** → **Applications** → **Sécurité et restrictions** → **Sources inconnues** → active **Downloader**.
 
-**4. Installer XstrmPro** : ouvre **Downloader** et tape cette adresse, puis **Go** :
+**4. Installer XstrmPro** : ouvre **Downloader**, tape le code :
 
 ```
-https://github.com/sabyXperience/XstrmPro/releases/latest/download/XstrmPro.apk
+1109117
 ```
+
+puis **Go**. (Le code remplace cette adresse, qui marche aussi :
+`https://github.com/sabyXperience/XstrmPro/releases/latest/download/XstrmPro.apk`)
 
 Choisis **Installer**, puis **Ouvrir**. Downloader propose ensuite de supprimer le fichier téléchargé : tu peux dire oui.
 
