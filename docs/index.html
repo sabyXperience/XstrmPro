@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' https: data: blob:; connect-src wss://xstrmpro-relais.mytube-28ac1b.workers.dev; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="XtrmPro"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0d0b22"><link rel="apple-touch-icon" href="icone.png"><link rel="icon" href="icone.png">
+<title>XtrmPro</title>
+<style>
+:root{--fond:#0b0a1c;--carte:#1a1830;--trait:#ffffff1c;--doux:#b3b8c9;--deg:linear-gradient(90deg,#a35cff,#ff4fc3);--bas:env(safe-area-inset-bottom);--haut:env(safe-area-inset-top)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{background:var(--fond);-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100dvh;color:#fff;font:16px/1.4 -apple-system,system-ui,sans-serif;background:radial-gradient(120% 60% at 90% 0,#4a2f8a66,transparent 60%),radial-gradient(90% 50% at 0 40%,#12405544,transparent 60%),var(--fond);background-attachment:fixed;overflow-x:hidden}
+button,input,select{font:inherit;color:inherit}button{border:0;background:none;padding:0;cursor:pointer;text-align:inherit}
+:focus-visible{outline:2px solid #c9a6ff;outline-offset:2px}[hidden]{display:none!important}
+svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:calc(var(--haut) + 10px) 16px 10px;background:linear-gradient(#0f0d26f2 70%,transparent)}
+h1{flex:1;margin:0;font-size:24px;font-weight:800;letter-spacing:-.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+h1.marque{letter-spacing:2px;font-size:20px;font-weight:900;background:linear-gradient(90deg,#38d9f5,#a35cff,#ff4fc3);-webkit-background-clip:text;background-clip:text;color:transparent}
+.rond{width:44px;height:44px;border-radius:50%;background:#ffffff14;display:grid;place-items:center;overflow:hidden;flex:none;font-size:20px}
+.rond img{width:100%;height:100%;object-fit:cover}.moi{background:linear-gradient(135deg,#b79bff,#7b4fe0)}
+main{padding:4px 0 calc(170px + var(--bas))}
+section{margin:0 0 24px}.tete{display:flex;align-items:center;padding:0 16px;margin-bottom:10px;gap:10px;min-height:32px}
+h2{flex:1;margin:0;font-size:19px;font-weight:750;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.voir{color:#cbb2ff;font-size:14px;font-weight:600;padding:8px 0 8px 12px;white-space:nowrap}
+.file{display:flex;align-items:flex-start;gap:12px;overflow-x:auto;padding:2px 16px;scroll-snap-type:x proximity;scroll-padding:16px;scrollbar-width:none}.file::-webkit-scrollbar{display:none}
+.file>*{scroll-snap-align:start;flex:none;width:112px}.file>.large{width:158px}
+.grille{display:grid;align-items:start;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:16px 12px;padding:0 16px}.grille.chaines{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.tuile{display:block;position:relative;min-width:0}
+.img{position:relative;aspect-ratio:2/3;border-radius:14px;overflow:hidden;background:linear-gradient(160deg,#322b5e,#171430);display:grid;place-items:center;text-align:center;padding:8px;font-weight:700;font-size:13px;color:#d9d4f3}
+.img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .25s}.img img.ok{opacity:1}
+.large .img{aspect-ratio:16/9}.large.chaine .img img{object-fit:contain;padding:14px}
+.barre{position:absolute;left:8px;right:8px;bottom:8px;height:4px;border-radius:4px;background:#0008;overflow:hidden}.barre i{display:block;height:100%;background:var(--deg)}
+.nom{margin-top:6px;font-size:13.5px;font-weight:600;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.28}
+.sous{font-size:12.5px;color:var(--doux);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rang{position:absolute;left:6px;bottom:0;font-size:58px;font-weight:900;line-height:1;letter-spacing:-4px;color:#fff;text-shadow:0 2px 12px #000,0 0 3px #a35cff}
+.puces{display:flex;gap:8px;overflow-x:auto;padding:2px 16px 14px;scrollbar-width:none}.puces::-webkit-scrollbar{display:none}
+.puce{flex:none;padding:10px 16px;border-radius:99px;background:#ffffff14;border:1px solid var(--trait);font-weight:600;font-size:14.5px}.puce.on{background:var(--deg);border-color:transparent}
+.bouton{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 20px;border-radius:15px;font-weight:700;background:#ffffff1f;flex:1 1 auto;white-space:nowrap;font-size:15.5px}
+.bouton.fort{background:var(--deg)}.bouton:disabled{opacity:.5}
+nav{position:fixed;z-index:6;left:0;right:0;bottom:0;display:flex;padding:8px 6px calc(6px + var(--bas));background:#0d0b20f5;border-top:1px solid var(--trait)}
+nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:600;color:var(--doux);min-height:48px}
+nav span{padding:4px 18px;border-radius:99px}nav .on{color:#fff}nav .on span{background:var(--deg)}
+.mini{position:fixed;z-index:6;left:10px;right:10px;bottom:calc(72px + var(--bas));display:flex;align-items:center;gap:12px;padding:9px 10px 9px 14px;border-radius:18px;background:#2a2450f7;border:1px solid #ffffff2b;box-shadow:0 10px 30px #0009}
+.mini>button:first-child{flex:1;min-width:0}.mini b,.mini small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mini small{color:var(--doux);font-size:12.5px}
+dialog{border:0;padding:0;margin:auto auto 0;width:100%;max-width:640px;max-height:92dvh;color:#fff;background:#151329;border-radius:26px 26px 0 0;overflow:auto;overscroll-behavior:contain}
+dialog::backdrop{background:#04030cb8}dialog[open]{animation:monte .25s ease-out}@keyframes monte{from{transform:translateY(40px);opacity:0}}
+.dedans{padding:20px 18px calc(24px + var(--bas))}.fermer{position:absolute;top:12px;right:12px;z-index:2;background:#0009}
+.fond{height:210px;background:linear-gradient(160deg,#3b2f75,#171430);position:relative;overflow:hidden}.fond img{width:100%;height:100%;object-fit:cover}.fond:after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(transparent,#151329)}
+.fond+.dedans{margin-top:-46px;position:relative}.titre{font-size:26px;font-weight:800;margin:0 0 6px;line-height:1.15}
+.infos{color:var(--doux);font-size:14.5px;margin:0 0 14px}.resume{color:#d6d9e6;margin:16px 0 0}.rangb{display:flex;gap:10px;margin:14px 0}
+.liste{background:var(--carte);border:1px solid var(--trait);border-radius:18px;margin:0 16px;overflow:hidden}
+.ligne{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:11px 14px;border-top:1px solid var(--trait)}.ligne:first-child{border-top:0}
+.ligne>div{flex:1;min-width:0}.ligne b{font-weight:600;display:block}.ligne small{color:var(--doux);font-size:13px;display:block}
+.ligne select{max-width:46%;background:#ffffff14;border:1px solid var(--trait);border-radius:11px;padding:9px 10px;font-size:15px}.ligne option{background:#1a1830}
+.inter{width:52px;height:32px;border-radius:99px;background:#ffffff2b;position:relative;flex:none;transition:background .2s}.inter:after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;transition:transform .2s}
+[aria-checked=true] .inter{background:#a35cff}[aria-checked=true] .inter:after{transform:translateX(20px)}
+.champ{width:100%;min-height:50px;border-radius:15px;border:1px solid #ffffff33;background:#ffffff12;padding:0 16px;font-size:17px;outline-offset:2px}
+.vide{text-align:center;color:var(--doux);padding:50px 34px}.vide b{display:block;color:#fff;font-size:20px;margin-bottom:8px}.vide .rond{margin:0 auto 18px;width:76px;height:76px;font-size:34px}
+.charge{width:34px;height:34px;margin:60px auto;border-radius:50%;border:3px solid #ffffff22;border-top-color:#b37bff;animation:t .8s linear infinite}@keyframes t{to{transform:rotate(1turn)}}
+#avis{position:fixed;z-index:30;left:50%;transform:translateX(-50%);bottom:calc(150px + var(--bas));max-width:88vw;background:#fff;color:#15122b;font-weight:650;padding:12px 18px;border-radius:15px;box-shadow:0 8px 30px #000a;font-size:15px;text-align:center}
+.bandeau{margin:0 16px 14px;padding:11px 14px;border-radius:14px;background:#5a3a1a;font-size:14.5px;font-weight:600}
+.tele{text-align:center}.tele .pos{width:100%;accent-color:#c06bff;margin:18px 0 2px;height:30px}.temps{display:flex;justify-content:space-between;color:var(--doux);font-size:13px;font-variant-numeric:tabular-nums}
+.touches{display:flex;justify-content:center;align-items:center;gap:16px;margin:20px 0}.touche{width:62px;height:62px;border-radius:50%;background:#ffffff17;display:grid;place-items:center;font-weight:700;font-size:15px}.touche.gros{width:84px;height:84px;background:var(--deg)}.touche.gros svg{width:36px;height:36px}
+.profils{display:flex;flex-wrap:wrap;gap:18px;padding:0 16px}.profils button{width:76px;text-align:center;font-size:13px;font-weight:600}.profils .rond{width:72px;height:72px;margin:0 auto 6px;font-size:30px;border:3px solid transparent}.profils .on .rond{border-color:#ff6ad0}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition:none!important}.charge{animation-duration:2s!important}}
+</style></head><body>
+<header><h1 id="titre" class="marque">XTRMPRO</h1><button class="rond" id="chercher" aria-label="Rechercher"></button><button class="rond moi" id="moi" aria-label="Réglages et profils">★</button></header>
+<main id="vue"><div class="charge"></div></main>
+<div class="mini" id="mini" hidden><button id="ouvrirTele"><b></b><small></small></button><button class="rond" id="miniPause" aria-label="Pause ou lecture"></button></div>
+<nav id="nav"></nav><dialog id="feuille"></dialog><div id="avis" role="status" hidden></div>
+<script>
+"use strict";
+const RELAIS="wss://xstrmpro-relais.mytube-28ac1b.workers.dev";
+const I={maison:'<path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/>',tv:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 3l4 4 4-4"/>',film:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4l2 5M14 4l2 5"/>',serie:'<rect x="3" y="7" width="14" height="14" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12M8.5 11.5v5l4-2.5z"/>',coeur:'<path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.700a4.500 4.500 0 0 1 8 2.700c0 6-8 11-8 11z"/>',loupe:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',lire:'<path d="M7 4l13 8-13 8z" fill="currentColor"/>',pause:'<path d="M8 5v14M16 5v14" stroke-width="4"/>',croix:'<path d="M6 6l12 12M18 6L6 18"/>',plus:'<path d="M12 5v14M5 12h14"/>',ok:'<path d="M5 13l4 4L19 7"/>',retour:'<path d="M15 5l-7 7 7 7"/>',suiv:'<path d="M6 5l9 7-9 7zM19 5v14" fill="currentColor"/>',prec:'<path d="M18 5l-9 7 9 7zM5 5v14" fill="currentColor"/>',carre:'<rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/>',haut:'<path d="M6 15l6-6 6 6"/>',bas:'<path d="M6 9l6 6 6-6"/>',moins:'<path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M17 12h5"/>',muet:'<path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M17 9l5 6M22 9l-5 6"/>',fort:'<path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M17 12h5M19.500 9.500v5"/>',fl:'<path d="M9 6l6 6-6 6"/>'};
+const ic=n=>{const t=document.createElement("template");t.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`;return t.content.firstChild};
+// Tout texte venu de la TV passe par textContent : rien n'est jamais interprété comme du code.
+const el=(b,p={},...e)=>{const x=document.createElement(b);for(const[k,v]of Object.entries(p)){if(v==null||v===false)continue;if(k==="c")x.className=v;else if(k.startsWith("on"))x[k]=v;else if(k in x&&k!=="list")x[k]=v;else x.setAttribute(k,v)}x.append(...e.flat().filter(y=>y!=null&&y!==false&&y!==0));return x};
+const $=i=>document.getElementById(i),vue=$("vue"),feuille=$("feuille");
+let avisT;function avis(t){$("avis").textContent=t;$("avis").hidden=false;clearTimeout(avisT);avisT=setTimeout(()=>$("avis").hidden=true,3200)}
+
+// ───── Liaison chiffrée avec la TV ─────
+const lireCle=()=>{const m=/[#]([A-Za-z0-9_-]{22})$/.exec(location.href);if(m){try{localStorage.setItem("xtrmpro-cle",m[1])}catch{}return m[1]}try{return localStorage.getItem("xtrmpro-cle")||""}catch{return""}};
+let CLE=lireCle(),secret,salon,ws,tv=null,num=0,essais=0,reprise;const attente=new Map();
+const sha=async t=>new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t)));
+async function preparer(){salon=[...await sha("xtrmpro-tel-salon:"+CLE)].map(o=>o.toString(16).padStart(2,"0")).join("");secret=await crypto.subtle.importKey("raw",await sha("xtrmpro-tel-chiffre:"+CLE),"AES-GCM",false,["encrypt","decrypt"])}
+function relier(){
+  clearTimeout(reprise);if(ws&&ws.readyState<2)return;
+  const s=ws=new WebSocket(`${RELAIS}/salon/${salon}?role=tel`);s.binaryType="arraybuffer";
+  s.onopen=()=>{essais=0};
+  s.onmessage=async e=>{
+    if(typeof e.data==="string"){if(e.data==="tv:1"||e.data==="tv:0")presence(e.data==="tv:1");return}
+    try{const p=new Uint8Array(e.data);const z=await crypto.subtle.decrypt({name:"AES-GCM",iv:p.slice(0,12),additionalData:new TextEncoder().encode("tv")},secret,p.slice(12));
+      const r=JSON.parse(await new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream("gzip"))).text());
+      const a=attente.get(r.n);if(!a)return;attente.delete(r.n);clearTimeout(a.t);
+      if(r.image)return a.ok("data:image/webp;base64,"+r.image);
+      const c=JSON.parse(r.corps);r.code===200?a.ok(c):a.non(new Error(c.erreur||"La TV n'a pas pu répondre."))}catch{}
+  };
+  s.onclose=()=>{if(ws!==s)return;ws=null;lacher();if(document.visibilityState==="visible")reprise=setTimeout(relier,Math.min(30000,1000*2**essais++));setTimeout(()=>{if(!ws||ws.readyState!==1)presence(false,true)},2500)};
+}
+function lacher(){for(const a of attente.values()){clearTimeout(a.t);a.non(new Error("Liaison coupée, réessaie."))}attente.clear()}
+let horsLigne=false;
+function presence(oui,hors=false){const avant=tv;tv=oui;if(oui)muette=false;horsLigne=hors;if(!oui)lacher();if(oui&&avant!==true)demarrer();else if(!oui&&avant!==false){maj(null);if(!E)afficher();else bandeau()}}
+async function demander(c,a={},b,photo){
+  if(!ws||ws.readyState!==1||!tv)throw new Error("La TV ne répond pas. Ouvre XtrmPro dessus.");
+  const n=++num,m={n,c,a};if(b!==undefined||photo){m.p=true;m.b=b||{}}if(photo)m.photo=photo;
+  const iv=crypto.getRandomValues(new Uint8Array(12));
+  const x=new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM",iv,additionalData:new TextEncoder().encode("tel")},secret,new TextEncoder().encode(JSON.stringify(m))));
+  const p=new Uint8Array(12+x.length);p.set(iv);p.set(x,12);
+  return new Promise((ok,non)=>{attente.set(n,{ok,non,t:setTimeout(()=>{attente.delete(n);non(new Error("La TV met trop de temps à répondre."))},c==="direct"?7000:c==="page"?60000:25000)});ws.send(p)});
+}
+const faire=async(c,b,dit)=>{try{const r=await demander(c,{},b);if(dit)avis(dit);await direct();return r}catch(e){avis(e.message);throw e}};
+
+// ───── Images : en direct si l'adresse est sûre, sinon par la TV ─────
+const images=new Map();let enCours=0;const queue=[];
+function suivante(){while(enCours<4&&queue.length){const f=queue.shift();enCours++;f().finally(()=>{enCours--;suivante()})}}
+function parLaTv(u,l){const k=u+l;if(!images.has(k)){if(images.size>400)images.delete(images.keys().next().value);
+  images.set(k,new Promise((ok,non)=>{queue.unshift(()=>(u.startsWith("tv:")?demander("photo",{id:u.split(":")[1]}):demander("image",{u,l})).then(ok,e=>{images.delete(k);non(e)}));suivante()}))}return images.get(k)}
+const guet=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){guet.unobserve(e.target);poser(e.target)}}),{rootMargin:"300px"});
+function poser(i){let u=i.dataset.u;const l=+i.dataset.l,tvv=()=>parLaTv(u,l).then(s=>{i.onerror=()=>i.remove();i.src=s},()=>i.remove());
+  i.onload=()=>i.classList.add("ok");u=u.replace(/^http:\/\/(image\.tmdb\.org|[\w.-]*\.media-amazon\.com)\//,"https://$1/");i.dataset.u=u;
+  if(u.startsWith("https://")){i.onerror=tvv;i.src=u.replace(/(image\.tmdb\.org\/t\/p\/)(original|w\d+[^/]*)\//,`$1${l>300?"w780":"w342"}/`)}else tvv()}
+const image=(u,l=240)=>{if(!u)return null;const i=el("img",{alt:""});i.dataset.u=u;i.dataset.l=l;guet.observe(i);return i};
+
+// ───── État ─────
+let E=null,V=-1,L=null,onglet="Accueil",ecran=0,pile=[];const pages=new Map();
+async function demarrer(){try{await charger();if(!vue.dataset.pret||!pile.length)afficher();bandeau();direct()}catch(e){if(tv&&/démarre/.test(e.message))setTimeout(demarrer,2500);else if(tv){avis(e.message);if(!E)erreurVue(e,demarrer)}}}
+async function charger(){const p=E?.profil,cat=E&&[E.films,E.series,E.chaines].join();E=await demander("etat");V=E.v;if(p!==E.profil||cat!==[E.films,E.series,E.chaines].join())pages.clear();
+  const q=E.profils.find(x=>x.id===E.profil);$("moi").replaceChildren(q?.photo?image(q.photo,120):q?.symbole||"★");for(const i of $("moi").querySelectorAll("img"))i.classList.add("ok")}
+let muette=false;const silence=x=>{if(x!==muette){muette=x;bandeau()}};
+async function direct(){if(!tv)return;let r;try{r=await demander("direct")}catch(e){if(/trop de temps/.test(e.message))silence(true);throw e}silence(false);maj(r.lecture);if(r.v!==V){const p=E?.profil;await charger();const m=/^(Accueil|Films|Series)$/.test(onglet);if(E.profil!==p||onglet==="MaListe"||onglet==="Reglages"&&!document.activeElement?.closest("select,input"))afficher(true);else if(m)pages.delete(onglet)}}
+setInterval(()=>{if(document.visibilityState==="visible"&&E&&tv)direct().catch(()=>{})},3000);
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&CLE){essais=0;relier();if(E&&tv)direct().catch(()=>{})}});
+const jolie=s=>{s=Math.max(0,s/1000|0);const h=s/3600|0,m=(s%3600)/60|0;return(h?h+":"+String(m).padStart(2,"0"):m)+":"+String(s%60).padStart(2,"0")};
+function maj(l){L=l;$("mini").hidden=!l||feuille.open&&feuille.dataset.quoi==="tele";if(l){$("ouvrirTele").children[0].textContent=l.titre;$("ouvrirTele").children[1].textContent=l.direct?"En direct sur la TV":"Sur la TV"+(l.duree?` · ${jolie(l.position)} / ${jolie(l.duree)}`:"");$("miniPause").replaceChildren(ic(l.joue?"pause":"lire"))}if(feuille.open&&feuille.dataset.quoi==="tele")l?majTele():feuille.close()}
+function bandeau(){document.querySelector(".bandeau")?.remove();if((tv===false||muette)&&E)vue.prepend(el("p",{c:"bandeau"},horsLigne?"Connexion perdue, je réessaie…":"La TV ne répond plus : elle est éteinte ou XtrmPro est fermée."))}
+
+// ───── Affichage ─────
+const ONGLETS=[["Accueil","maison","Accueil"],["Direct","tv","TV"],["Films","film","Films"],["Series","serie","Séries"],["MaListe","coeur","Ma liste"]];
+$("nav").append(...ONGLETS.map(([k,i,n])=>el("button",{onclick:()=>aller(k),"data-k":k},el("span",{},ic(i)),n)));
+$("chercher").append(ic("loupe"));$("chercher").onclick=()=>aller("Recherche");$("moi").onclick=()=>aller("Reglages");
+$("ouvrirTele").onclick=()=>tele();$("miniPause").onclick=()=>faire("lecteur",{action:"pause"}).catch(()=>{});
+function aller(k){onglet=k;pile=[];afficher();scrollTo(0,0)}
+const TITRES={Direct:"TV en direct",Films:"Films",Series:"Séries",MaListe:"Ma liste",Recherche:"Recherche",Reglages:"Réglages",Dessins:"Dessins animés",Sport:"Sport"};
+function entete(t){const h=$("titre");h.textContent=t||"XTRMPRO";h.className=t?"":"marque";for(const b of $("nav").children){const o=b.dataset.k===onglet;b.classList.toggle("on",o);o?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current")}}
+const vide=(s,t,p,...x)=>el("div",{c:"vide"},el("div",{c:"rond"},s),el("b",{},t),p,...x);
+const erreurVue=(e,f)=>vue.replaceChildren(vide("📺","Un instant…",e.message,el("div",{c:"rangb"},el("button",{c:"bouton",onclick:f},"Réessayer"))));
+async function afficher(doux){
+  const moi=++ecran;vue.dataset.pret="1";entete(TITRES[onglet]);
+  if(!CLE)return bienvenue();
+  if(tv===false&&!E)return vue.replaceChildren(vide("📺",horsLigne?"Pas de connexion":"La TV n'est pas là",horsLigne?"Vérifie internet sur ton téléphone. Je réessaie tout seul.":"Allume la TV et ouvre XtrmPro : cette page se réveillera toute seule."));
+  if(!E)return vue.replaceChildren(el("div",{c:"charge"}));
+  if(!doux)vue.replaceChildren(el("div",{c:"charge"}));
+  try{const f={MaListe:maListe,Recherche:recherche,Reglages:reglages}[onglet]||(()=>page(onglet));const y=scrollY,r=await f();if(moi!==ecran)return;if(pile.length)return;vue.replaceChildren(...[r].flat());bandeau();if(doux)scrollTo(0,y)}
+  catch(e){if(moi===ecran)erreurVue(e,()=>afficher())}
+}
+function bienvenue(){const c=el("input",{c:"champ",placeholder:"Colle ton lien ici",autocapitalize:"off",autocomplete:"off","aria-label":"Lien de la TV"});
+  vue.replaceChildren(vide("📱","Relie ta TV","Sur la TV : XtrmPro › Réglages › Téléphone. Scanne le QR code avec l'appareil photo.",el("div",{style:"margin-top:26px"},c),el("div",{c:"rangb"},el("button",{c:"bouton fort",onclick:()=>{const m=/([A-Za-z0-9_-]{22})\s*$/.exec(c.value);if(!m)return avis("Ce lien n'est pas complet.");location.hash=m[1];location.reload()}},"Relier"))))}
+function tuile(e,opt={}){
+  const ch=e.type==="LIVE",large=ch||e.reprise;
+  return el("button",{c:"tuile"+(large?" large":"")+(ch?" chaine":""),onclick:()=>e.reprise?feuilleReprise(e):ch?feuilleChaine(e):fiche(e)},
+    el("div",{c:"img"},e.titre,image(e.image,large?320:240),opt.rang&&el("span",{c:"rang","aria-hidden":"true"},String(opt.rang)),e.avance>0&&el("div",{c:"barre"},el("i",{style:`width:${e.avance}%`}))),
+    el("div",{c:"nom"},e.titre),el("div",{c:"sous"},e.panne?"Indisponible":e.programme||e.sousTitre||[e.annee,e.note&&"★ "+e.note].filter(Boolean).join(" · ")));
+}
+async function page(mode){
+  let p=pages.get(mode);if(!p){p=await demander("page",{mode});pages.set(mode,p)}
+  const puces=mode==="Accueil"&&el("div",{c:"puces"},[["Dessins","🎨 Dessins animés"],["Sport","⚽ Sport"]].map(([k,n])=>el("button",{c:"puce",onclick:()=>aller(k)},n)));
+  const s=p.rangees.map(r=>el("section",{},el("div",{c:"tete"},el("h2",{},r.titre),r.total>r.elements.length&&el("button",{c:"voir",onclick:()=>toutVoir(mode,r.cle),"aria-label":"Tout voir : "+r.titre},`Tout voir (${r.total})`)),el("div",{c:"file"},r.elements.map((e,i)=>tuile(e,{rang:r.top?i+1:0})))));
+  return[puces,...s].filter(Boolean).concat(s.length?[]:[vide("🎬","Rien ici pour l'instant","Le catalogue de la TV est vide ou se charge encore.")]);
+}
+async function toutVoir(mode,cle){
+  const y=scrollY,avant=[...vue.childNodes],moi=++ecran;pile=[1];
+  const retour=()=>{pile=[];ecran++;vue.replaceChildren(...avant);entete(TITRES[onglet]);scrollTo(0,y)};
+  const g=el("div",{c:"grille"}),fin=el("div",{c:"charge"}),h=el("h2",{});let n=0,total=1,filtre="",occ=false,tour=0;
+  const f=el("input",{c:"champ",type:"search",placeholder:"Filtrer cette liste","aria-label":"Filtrer cette liste"});let ft;f.oninput=()=>{clearTimeout(ft);ft=setTimeout(()=>{filtre=f.value;n=0;total=1;tour++;occ=false;g.replaceChildren();suite()},300)};
+  vue.replaceChildren(el("div",{c:"tete"},el("button",{c:"rond",onclick:retour,"aria-label":"Retour"},ic("retour")),h),el("div",{style:"padding:4px 16px 16px"},f),g,fin);scrollTo(0,0);
+  async function suite(){if(occ||n>=total)return;occ=true;fin.hidden=false;const t=tour;try{const r=await demander("rangee",{mode,cle,depuis:n,filtre});if(t!==tour||moi!==ecran)return;h.textContent=`${r.titre} (${r.total})`;total=r.total;n+=r.elements.length||total;g.classList.toggle("chaines",r.elements[0]?.type==="LIVE");g.append(...r.elements.map(e=>tuile(e)))}catch(e){avis(e.message);total=n}occ=false;fin.hidden=n>=total;if(n<total&&fin.getBoundingClientRect().top<innerHeight+500)suite()}
+  new IntersectionObserver(x=>x[0].isIntersecting&&suite(),{rootMargin:"500px"}).observe(fin);suite();
+}
+async function maListe(){
+  const m=E.maListe;if(!m.length)return vide("♡","Ta liste est vide","Ouvre un film, une série ou une chaîne, puis touche « Ma liste ».");
+  return[["MOVIE","Films"],["SERIES","Séries"],["LIVE","Chaînes"]].map(([t,n])=>{const l=m.filter(x=>x.type===t);return l.length&&el("section",{},el("div",{c:"tete"},el("h2",{},`${n} (${l.length})`)),el("div",{c:"grille"+(t==="LIVE"?" chaines":"")},l.map(e=>tuile(e))))}).filter(Boolean);
+}
+let requete="";
+async function recherche(){
+  const r=el("div",{}),c=el("input",{c:"champ",type:"search",placeholder:"Film, série, chaîne…",value:requete,enterKeyHint:"search","aria-label":"Rechercher"});let t,n=0;
+  const bloc=(ti,l)=>l.length&&el("section",{},el("div",{c:"tete"},el("h2",{},`${ti} (${l.length})`)),el("div",{c:"grille"+(l[0].type==="LIVE"?" chaines":"")},l.map(e=>tuile(e))));
+  const go=async()=>{const moi=++n;try{if(requete.trim().length<2){const x=await demander("tendances");if(moi===n)r.replaceChildren(...[bloc("🔥 Tendances",x.elements)].filter(Boolean));return}
+    const x=await demander("recherche",{q:requete});if(moi!==n)return;const b={MOVIE:()=>bloc("Films",x.films),SERIES:()=>bloc("Séries",x.series),LIVE:()=>bloc("Chaînes",x.chaines)};
+    const s=x.ordre.map(k=>b[k]()).filter(Boolean);r.replaceChildren(...(s.length?s:[vide("🔎","Aucun résultat",`Rien ne correspond à « ${requete.trim()} ».`)]))}catch(e){if(moi===n)avis(e.message)}};
+  c.oninput=()=>{requete=c.value;clearTimeout(t);t=setTimeout(go,300)};go();return[el("div",{style:"padding:4px 16px 18px"},c),r];
+}
+
+// ───── Feuilles ─────
+function ouvrir(quoi,...x){feuille.dataset.quoi=quoi;feuille.replaceChildren(el("button",{c:"rond fermer",onclick:()=>feuille.close(),"aria-label":"Fermer"},ic("croix")),...x);if(!feuille.open)feuille.showModal();feuille.scrollTop=0;document.body.style.overflow="hidden"}
+feuille.onclose=()=>{document.body.style.overflow="";feuille.replaceChildren();feuille.dataset.quoi="";maj(L)};feuille.onclick=e=>{if(e.target===feuille)feuille.close()};
+const dansListe=id=>E.maListe.some(x=>x.id===id);
+function boutonListe(e){const b=el("button",{c:"bouton"});const d=()=>{const o=dansListe(e.id);b.replaceChildren(ic(o?"ok":"plus"),"Ma liste");b.setAttribute("aria-pressed",o)};d();
+  b.onclick=async()=>{b.disabled=true;const a=!dansListe(e.id);try{await faire("maliste",{type:e.type,id:e.id,ajouter:a},a?"Ajouté à Ma liste, sur la TV aussi":"Retiré de Ma liste")}catch{}b.disabled=false;d()};return b}
+async function lancer(b,x){b.disabled=true;try{await demander("lire",{},x);avis("C'est parti sur la TV");feuille.close();setTimeout(()=>direct().catch(()=>{}),1200)}catch(e){avis(e.message)}b.disabled=false}
+const lireB=(t,x)=>{const b=el("button",{c:"bouton fort"},ic("lire"),t);b.onclick=()=>lancer(b,typeof x==="function"?x():x);return b};
+function feuilleChaine(e){ouvrir("chaine",el("div",{c:"dedans"},el("h3",{c:"titre",style:"padding-right:50px"},e.titre),el("p",{c:"infos"},e.programme?"En ce moment : "+e.programme:"En direct"),el("div",{c:"rangb"},lireB("Regarder sur la TV",{type:"LIVE",id:e.id})),el("div",{c:"rangb"},boutonListe(e))))}
+function feuilleReprise(e){ouvrir("reprise",el("div",{c:"dedans"},el("h3",{c:"titre",style:"padding-right:50px"},e.titre),el("p",{c:"infos"},[e.sousTitre,e.avance>0&&`Vu à ${e.avance} %`].filter(Boolean).join(" · ")),el("div",{c:"rangb"},lireB("Reprendre sur la TV",{reprise:true,id:e.id,type:e.type})),el("div",{c:"rangb"},el("button",{c:"bouton",onclick:async()=>{try{await faire("reprise/retirer",{id:e.id},"Retiré de Reprendre");pages.delete(onglet);feuille.close();afficher(true)}catch{}}},"Retirer de cette liste"))))}
+async function fiche(e){
+  const tete=el("h3",{c:"titre",style:"padding-right:50px"},e.titre);ouvrir("fiche",el("div",{c:"dedans"},tete,el("div",{c:"charge"})));let f;
+  try{f=await demander("fiche",{type:e.type,id:e.id})}catch(x){avis(x.message);feuille.close();return}
+  if(!feuille.open||feuille.dataset.quoi!=="fiche")return;
+  const fond=image(f.fond||f.image,640),infos=[f.annee,f.note&&+f.note>0&&"★ "+f.note,f.duree,f.genre].filter(Boolean).join(" · ");let version=f.choisie,bas=[];
+  if(f.versions?.length){const p=el("div",{c:"puces",style:"padding:4px 0 6px"},f.versions.map(v=>el("button",{c:"puce"+(v.id===version?" on":""),onclick:z=>{version=v.id;for(const b of p.children)b.classList.toggle("on",b===z.currentTarget)}},v.nom)));bas.push(p)}
+  if(f.type==="MOVIE")bas.unshift(el("div",{c:"rangb"},lireB("Lire sur la TV",()=>({type:"MOVIE",id:f.id,version})),boutonListe(e)));
+  else{bas.push(el("div",{c:"rangb"},boutonListe(e)));const l=el("div",{c:"liste",style:"margin:0"});
+    const saison=s=>l.replaceChildren(...s.episodes.map(x=>{const b=el("button",{c:"ligne"},el("div",{},el("b",{},`${x.numero}. ${x.titre}`),el("small",{},[x.duree,x.avance>0&&(x.avance>92?"Vu":`Vu à ${x.avance} %`)].filter(Boolean).join(" · "))),ic("lire"));b.onclick=()=>lancer(b,{type:"SERIES",id:f.id,episode:x.id});return b}));
+    if(f.saisons.length){const p=el("div",{c:"puces",style:"padding:6px 0 12px"},f.saisons.map((s,i)=>el("button",{c:"puce"+(i?"":" on"),onclick:z=>{for(const b of p.children)b.classList.toggle("on",b===z.currentTarget);saison(s)}},"Saison "+s.numero)));saison(f.saisons[0]);bas.push(p,l)}else bas.push(el("p",{c:"infos"},"Le fournisseur ne donne pas la liste des épisodes."))}
+  ouvrir("fiche",el("div",{c:"fond"},fond),el("div",{c:"dedans"},el("h3",{c:"titre"},f.titre),el("p",{c:"infos"},infos),f.panne&&el("p",{c:"bandeau",style:"margin:0 0 12px"},"Ce film ne marchait pas la dernière fois."),...(f.type==="MOVIE"?bas:[]),f.resume&&el("p",{c:"resume"},f.resume),f.acteurs&&el("p",{c:"infos",style:"margin-top:12px"},"Avec "+f.acteurs),...(f.type==="MOVIE"?[]:bas)));
+}
+// ───── Télécommande ─────
+let glisse=false;const T={};
+function tele(){if(!L)return;const a=(x,v)=>()=>faire("lecteur",{action:x,valeur:v||0}).catch(()=>{}),t=(n,lab,x,v,c="")=>el("button",{c:"touche "+c,onclick:a(x,v),"aria-label":lab},I[n]?ic(n):n);
+  T.t=el("h3",{c:"titre"});T.s=el("p",{c:"infos"});T.p=el("input",{type:"range",c:"pos",min:0,"aria-label":"Position"});T.a=el("span");T.b=el("span");T.z=el("div",{},T.p,el("div",{c:"temps"},T.a,T.b));T.g=t("pause","Pause ou lecture","pause",0,"gros");
+  T.p.oninput=()=>{glisse=true;T.a.textContent=jolie(+T.p.value)};T.p.onchange=()=>{glisse=false;faire("lecteur",{action:"position",valeur:+T.p.value}).catch(()=>{})};
+  T.m=t("−30 s","Reculer de 30 secondes","avancer",-30000);T.r=t("+30 s","Avancer de 30 secondes","avancer",30000);T.x=t("prec","Précédent","precedent");T.y=t("suiv","Suivant","suivant");
+  ouvrir("tele",el("div",{c:"dedans tele",style:"padding-top:58px"},T.t,T.s,T.z,el("div",{c:"touches"},T.m,T.x,T.g,T.y,T.r),el("div",{c:"touches"},t("moins","Baisser le son","son-"),t("muet","Couper le son","sonmuet"),t("fort","Monter le son","son+"),t("carre","Arrêter la vidéo","arret"))));maj(L)}
+function majTele(){T.t.textContent=L.titre;T.s.textContent=L.sousTitre||(L.direct?"En direct":"");T.z.hidden=L.direct||!L.duree;T.m.hidden=T.r.hidden=L.direct;T.x.hidden=T.y.hidden=!L.suite;T.g.replaceChildren(ic(L.joue?"pause":"lire"));if(!glisse){T.p.max=L.duree;T.p.value=L.position;T.a.textContent=jolie(L.position)}T.b.textContent=jolie(L.duree)}
+
+// ───── Réglages et profils ─────
+const demanderCode=(t,p)=>new Promise(ok=>{let fait=false;const c=el("input",{c:"champ",type:"password",inputMode:"numeric",maxLength:4,autocomplete:"off","aria-label":"Code à 4 chiffres",style:"text-align:center;font-size:26px;letter-spacing:12px"});const v=()=>{if(c.value.length===4){fait=true;feuille.close();ok(c.value)}};c.oninput=v;
+  ouvrir("code",el("div",{c:"dedans"},el("h3",{c:"titre",style:"padding-right:50px"},t),el("p",{c:"infos"},p),c));feuille.addEventListener("close",()=>{if(!fait)ok(null)},{once:true});c.focus()});
+async function changer(p){if(p.id===E.profil)return p.code||E.verrouille?null:editer(p);let code="";if(p.code&&!p.enfant||E.verrouille){code=await demanderCode(E.verrouille?"Code parental":"Code de "+p.nom,"4 chiffres");if(code==null)return}try{await faire("profil",{id:p.id,code},"Profil : "+p.nom);pages.clear();afficher(true)}catch{}}
+function editer(p){
+  const n=el("input",{c:"champ",value:p?.nom||"",maxLength:24,placeholder:"Nom","aria-label":"Nom du profil"});let s=p?.symbole||"★",enfant=false;
+  const g=el("div",{c:"puces",style:"padding:14px 0"},["★","●","✿","⚽","🎬","🎮","🐱","🦊","👑","🎧"].map(x=>el("button",{c:"puce"+(x===s?" on":""),onclick:e=>{s=x;for(const b of g.children)b.classList.toggle("on",b===e.currentTarget)}},x)));
+  const inter=el("button",{c:"ligne",role:"switch","aria-checked":"false",onclick:e=>{enfant=!enfant;e.currentTarget.setAttribute("aria-checked",enfant)}},el("div",{},el("b",{},"Profil enfant")),el("span",{c:"inter"}));
+  const ph=el("input",{type:"file",accept:"image/*",hidden:true});ph.onchange=async()=>{const f=ph.files[0];if(!f)return;try{const b=await createImageBitmap(f),c=Math.min(b.width,b.height),k=el("canvas",{width:512,height:512});k.getContext("2d").drawImage(b,(b.width-c)/2,(b.height-c)/2,c,c,0,0,512,512);await demander("profil/photo",{id:p.id},{},k.toDataURL("image/jpeg",.86).split(",")[1]);avis("Photo envoyée à la TV");feuille.close()}catch(e){avis("Cette photo ne passe pas.")}};
+  ouvrir("profil",el("div",{c:"dedans"},el("h3",{c:"titre",style:"padding-right:50px"},p?"Modifier "+p.nom:"Nouveau profil"),n,g,p?el("div",{c:"rangb"},ph,el("button",{c:"bouton",onclick:()=>ph.click()},"Choisir une photo")):el("div",{c:"liste",style:"margin:0"},inter),
+    el("div",{c:"rangb"},el("button",{c:"bouton fort",onclick:async()=>{if(!n.value.trim())return avis("Donne un nom au profil.");try{await faire(p?"profil/modifier":"profil/creer",{id:p?.id,nom:n.value,symbole:s,enfant},"Enregistré sur la TV");feuille.close();afficher(true)}catch{}}},"Enregistrer"))))}
+async function reglages(){
+  const profils=el("section",{},el("div",{c:"tete"},el("h2",{},"Qui regarde ?")),el("div",{c:"profils"},E.profils.map(p=>el("button",{c:p.id===E.profil?"on":"",onclick:()=>changer(p)},el("div",{c:"rond moi"},p.photo?(()=>{const i=image(p.photo,240);return i})():p.symbole),p.nom+(p.code?" 🔒":""))),!E.verrouille&&E.profils.length<6&&el("button",{onclick:()=>editer()},el("div",{c:"rond"},ic("plus")),"Ajouter")));
+  if(E.verrouille)return[profils,vide("🔒","Profil enfant","Change de profil avec le code parental pour voir les réglages.")];
+  const r=await demander("reglages");return[profils,...r.sections.map(s=>el("section",{},el("div",{c:"tete"},el("h2",{},s.titre)),el("div",{c:"liste"},s.lignes.map(ligne)))),el("p",{c:"infos",style:"text-align:center;padding:0 30px"},"Chaque changement est appliqué tout de suite sur la TV.")];
+}
+function ligne(l){
+  const txt=el("div",{},el("b",{},l.titre),l.aide&&el("small",{},l.aide)),regle=v=>faire("reglage",{cle:l.cle,valeur:v},"Appliqué sur la TV");
+  if(l.genre==="bascule"){const b=el("button",{c:"ligne",role:"switch","aria-checked":String(l.valeur==="oui")},txt,el("span",{c:"inter"}));b.onclick=async()=>{const o=b.getAttribute("aria-checked")!=="true";b.setAttribute("aria-checked",o);try{await regle(o?"oui":"non")}catch{b.setAttribute("aria-checked",!o)}};return b}
+  if(l.genre==="choix"){const s=el("select",{"aria-label":l.titre},l.options.map(([v,n])=>el("option",{value:v,selected:v===l.valeur},n)));let av=s.value;s.onchange=async()=>{try{await regle(s.value);av=s.value;s.blur()}catch{s.value=av}};return el("div",{c:"ligne"},txt,s)}
+  const f={action:()=>regle(true),multi:()=>multi(l),ordre:()=>ordre(l),code:async()=>{const c=await demanderCode(l.titre,l.aide);if(c)regle(c).catch(()=>{})},lien:()=>lien()}[l.genre];
+  return el("button",{c:"ligne",onclick:()=>Promise.resolve(f()).catch(e=>e&&avis(e.message))},txt,l.genre==="multi"&&String(l.valeur),ic("fl"));
+}
+async function multi(l){const {options}=await demander("options",{cle:l.cle}),z=el("div",{c:"liste",style:"margin:14px 0 0"}),q=el("input",{c:"champ",type:"search",placeholder:"Filtrer","aria-label":"Filtrer"});
+  const d=()=>{const t=q.value.toLowerCase();z.replaceChildren(...options.filter(o=>o.nom.toLowerCase().includes(t)).slice(0,400).map(o=>{const b=el("button",{c:"ligne",role:"switch","aria-checked":String(o.choisi)},el("div",{},el("b",{},o.nom)),el("span",{c:"inter"}));b.onclick=async()=>{o.choisi=!o.choisi;b.setAttribute("aria-checked",o.choisi);try{await faire("reglage",{cle:l.cle,valeur:{id:o.id,choisi:o.choisi}});pages.delete("Direct")}catch{o.choisi=!o.choisi;b.setAttribute("aria-checked",o.choisi)}};return b}))};q.oninput=d;d();
+  ouvrir("multi",el("div",{c:"dedans"},el("h3",{c:"titre",style:"padding-right:50px"},l.titre),options.length>12&&q,z));feuille.addEventListener("close",()=>afficher(true),{once:true})}
+async function ordre(l){const z=el("div",{c:"liste",style:"margin:14px 0 0"});const d=async()=>{const {options:o}=await demander("options",{cle:"ordre"});z.replaceChildren(...o.map((x,i)=>{const b=(n,s,lab,no)=>el("button",{c:"rond",disabled:no,style:no?"opacity:.3":"","aria-label":lab+" "+x.nom,onclick:async()=>{try{await faire("reglage",{cle:"ordre",valeur:{id:x.id,sens:s}});await d()}catch{}}},ic(n));return el("div",{c:"ligne"},el("div",{},el("b",{},x.nom)),b("haut",-1,"Monter",!i),b("bas",1,"Descendre",i===o.length-1))}))};await d();ouvrir("ordre",el("div",{c:"dedans"},el("h3",{c:"titre",style:"padding-right:50px"},l.titre),z))}
+function lien(){const c=el("input",{c:"champ",placeholder:"http://…",autocapitalize:"off",autocomplete:"off","aria-label":"Lien de l'abonnement"});ouvrir("lien",el("div",{c:"dedans"},el("h3",{c:"titre",style:"padding-right:50px"},"Ajouter un abonnement"),el("p",{c:"infos"},"Colle le lien Xtream ou M3U donné par ton fournisseur. Il part chiffré vers la TV."),c,el("div",{c:"rangb"},el("button",{c:"bouton fort",onclick:async()=>{try{await faire("source/ajouter",{lien:c.value},"Reçu, la TV charge le catalogue");feuille.close()}catch{}}},"Envoyer à la TV"))))}
+
+addEventListener("hashchange",()=>{const c=lireCle();if(c!==CLE)location.reload()});
+if(!CLE)afficher();else if(!window.DecompressionStream||!crypto.subtle)vue.replaceChildren(vide("📱","iPhone à mettre à jour","Cette page demande iOS 16.4 ou plus récent."));else preparer().then(()=>{afficher();relier()});
+</script></body></html>
