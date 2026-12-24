@@ -44,16 +44,26 @@ pre{margin:8px 0 14px;padding:14px 16px;border-radius:12px;background:#1a1830;ov
 
 <h2>Ce qu’il te faut</h2>
 <ul>
-<li>Un ordinateur <b>Mac</b> ou <b>Ubuntu</b>. La documentation d’Amazon ne prévoit pas Windows.</li>
+<li>Un <b>Mac avec une puce Apple</b> (M1 ou plus récent) ou un PC sous <b>Ubuntu</b>. <b>Windows n’est pas pris en charge</b> par Amazon.</li>
 <li>Environ 20 Go libres pour les outils d’Amazon.</li>
-<li>Un <a href="https://developer.amazon.com/">compte développeur Amazon</a>.</li>
+<li>Un <a href="https://developer.amazon.com/">compte développeur Amazon</a>, avec l’inscription terminée.</li>
 <li>Un câble USB pour relier le Fire Stick à l’ordinateur.</li>
 </ul>
 
 <h2>Installer</h2>
-<h3>1. Installer les outils d’Amazon sur l’ordinateur</h3>
-<p>Suis la <a href="https://developer.amazon.com/docs/vega/2.0/install-vega-sdk.html">page officielle d’Amazon</a>. Pour vérifier que c’est prêt, tape dans le Terminal :</p>
+<h3>1. Préparer l’ordinateur</h3>
+<p>À faire une seule fois. Voici les étapes sur Mac. Sous Ubuntu, suis les prérequis de la <a href="https://developer.amazon.com/docs/vega/2.0/install-vega-sdk.html">page officielle d’Amazon</a>, puis reprends à « Installe les outils d’Amazon ».</p>
+<p>Installe <a href="https://nodejs.org/">Node.js</a>, comme une appli normale. Ouvre ensuite le <b>Terminal</b> et colle ces lignes une par une, avec Entrée après chacune :</p>
+<pre>/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"</pre>
+<pre>eval "$(/opt/homebrew/bin/brew shellenv)"</pre>
+<pre>softwareupdate --install-rosetta --agree-to-license</pre>
+<pre>brew install binutils coreutils gawk findutils grep jq lz4 gnu-sed watchman</pre>
+<p>Le mot de passe demandé est celui du Mac. Rien ne s’affiche quand tu le tapes, c’est normal.</p>
+<p>Installe les outils d’Amazon. Appuie sur Entrée à chaque question et compte 10 à 15 minutes :</p>
+<pre>curl -fsSL https://sdk-installer.vega.labcollab.net/get_vvm.sh | bash &amp;&amp; source ~/vega/env</pre>
+<p>Vérifie que c’est prêt :</p>
 <pre>vega --version</pre>
+<p>Si « vega » est introuvable plus tard, tape <b>source ~/vega/env</b> dans la même fenêtre.</p>
 
 <h3>2. Afficher le code sur le Fire Stick</h3>
 <ol>
