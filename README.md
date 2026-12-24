@@ -19,6 +19,9 @@ XstrmPro ne fournit aucune chaîne : il lit ton propre abonnement (Xtream Codes 
 
 ### Installer sur une télé (Android TV, Google TV, Fire TV)
 
+> **Fire Stick récent sous Vega OS** (Fire TV Stick 4K Select, par exemple) : l’appli Android ne s’y installe pas.
+> Une version d’essai existe : **[XtrmPro pour Fire Stick Vega](https://sabyxperience.github.io/XstrmPro/vega.html)**.
+
 **1. Installer Downloader** : sur la télé, ouvre le **Play Store** (ou l’Appstore d’Amazon sur Fire TV) et installe l’appli gratuite **Downloader**.
 
 **2. Passer la télé en mode développeur** (Chromecast / Google TV)
