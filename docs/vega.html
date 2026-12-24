@@ -4,7 +4,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer"><meta name="robots" content="noindex">
 <meta name="theme-color" content="#0d0b22"><link rel="icon" href="icone.png">
-<title>XtrmPro pour Fire Stick Vega (essai)</title>
+<title>XtrmPro pour Fire Stick Vega </title>
 <style>
 *{box-sizing:border-box}
 html{background:#0b0a1c;-webkit-text-size-adjust:100%}
@@ -26,10 +26,18 @@ pre{margin:8px 0 14px;padding:14px 16px;border-radius:12px;background:#1a1830;ov
 </style></head><body><main>
 <header><img src="icone.png" alt=""><h1>XtrmPro pour Fire Stick Vega</h1></header>
 <p>Cette page concerne seulement les Fire Stick récents sous <b>Vega OS</b>, comme le Fire TV Stick 4K Select. Ils n’acceptent pas les applis Android.</p>
-<p>Pour tous les autres appareils, <a href="https://github.com/sabyXperience/XstrmPro#readme">prends l’appli normale</a> : elle est complète et bien plus simple à installer.</p>
+<p>Pour tous les autres appareils, <a href="https://github.com/sabyXperience/XstrmPro#readme">prends l’appli normale</a> : elle est plus complète et bien plus simple à installer.</p>
 
-<div class="avis"><p><b>C’est une version d’essai.</b> Elle a été testée sur la Fire TV virtuelle d’Amazon, jamais sur un vrai Fire Stick.</p>
-<p>Elle permet de se connecter, de voir la liste des films et des chaînes, et de lancer une vidéo. Il n’y a pas encore les séries, les affiches, les favoris ni les mises à jour automatiques. Les identifiants sont à retaper à chaque ouverture.</p></div>
+<div class="avis"><p><b>Jamais essayée sur un vrai Fire Stick.</b> Cette version 0.2.1 a été testée seulement sur la Fire TV virtuelle d’Amazon.</p></div>
+
+<h2>Ce qu’elle contient</h2>
+<ul>
+<li>Les pages et le design de l’appli normale : Accueil, Recherche, TV en direct, Films, Séries, Dessins animés, Sport, Ma liste et Réglages.</li>
+<li>La connexion par <b>lien M3U</b> ou par identifiants Xtream. Tu ne les entres qu’une fois.</li>
+<li>La reprise de lecture, l’épisode suivant automatique et les thèmes de la colonne.</li>
+</ul>
+<p class="doux">Pas encore là : profils, page téléphone, contrôle parental, téléchargements, guide TV, choix de la voix et des sous-titres, mises à jour automatiques.</p>
+
 
 <a class="bouton" href="XtrmPro-Vega.vpkg" download>Télécharger XtrmPro-Vega.vpkg</a>
 <p class="doux">Ce fichier s’installe depuis un ordinateur. L’ouvrir sur le Fire Stick, même avec Downloader, ne marche pas.</p>
@@ -71,6 +79,13 @@ pre{margin:8px 0 14px;padding:14px 16px;border-radius:12px;background:#1a1830;ov
 <p>Ouvre ensuite l’appli :</p>
 <pre>vega device launch-app --appName fr.saby.xtrmprovega.main</pre>
 
+<h2>Se connecter avec un lien M3U</h2>
+<p>Au premier lancement, laisse <b>Lien M3U</b> choisi, entre ton lien complet, puis appuie sur <b>Se connecter</b>. Une grosse liste peut prendre une minute.</p>
+<p>Si le lien contient les identifiants d’un abonnement Xtream, l’appli les reconnaît et affiche aussi les résumés et la date de fin.</p>
+
+<h2>Mettre à jour</h2>
+<p>Télécharge le nouveau fichier, puis refais seulement l’étape 4.</p>
+
 <h2>Si une vidéo ne démarre pas</h2>
 <ul>
 <li><b>Son Dolby :</b> ces vidéos ne démarrent pas sur la Fire TV virtuelle. Sur un vrai Fire Stick, on ne sait pas encore.</li>
@@ -78,5 +93,5 @@ pre{margin:8px 0 14px;padding:14px 16px;border-radius:12px;background:#1a1830;ov
 </ul>
 
 <h2>Bon à savoir</h2>
-<p>XtrmPro ne fournit aucune chaîne : il lit ton propre abonnement Xtream Codes. Tes identifiants ne sont envoyés qu’à ton fournisseur. Si son adresse commence par « http », ils circulent sans chiffrement, comme dans les autres lecteurs.</p>
+<p>XtrmPro ne fournit aucune chaîne : il lit ton propre abonnement, Xtream ou M3U. Ton lien et tes identifiants ne sont envoyés qu’à ton fournisseur. Si son adresse commence par « http », ils circulent sans chiffrement, comme dans les autres lecteurs.</p>
 </main></body></html>
