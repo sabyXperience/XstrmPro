@@ -1,0 +1,59 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<title>XtrmPro : envoyer mon lien</title><link rel="icon" href="icone.png">
+<style>
+body{margin:0;min-height:100vh;font-family:-apple-system,system-ui,Roboto,sans-serif;color:#fff;background:radial-gradient(circle at 80% 0%,#a35cff55,transparent 55%),linear-gradient(160deg,#16103a,#0a0e26 60%,#071a2a);display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box}
+main{width:100%;max-width:420px;background:#151726ee;border-radius:24px;padding:28px;box-sizing:border-box;box-shadow:0 0 0 1.5px #a35cff88,0 20px 60px #0008}
+.logo{font-weight:800;letter-spacing:3px;font-size:13px;color:#c4b1ff;margin-bottom:14px}
+h1{font-size:22px;margin:0 0 6px}p{color:#aeb3c0;font-size:15px;line-height:1.45;margin:0 0 18px}
+label{display:block;font-size:14px;color:#d6d9e2;margin:12px 0 6px}
+textarea,input{width:100%;box-sizing:border-box;border-radius:16px;border:1.5px solid #ffffff2a;background:#0d0f1a;color:#fff;font:16px/1.4 inherit;font-size:16px;padding:14px}
+textarea{min-height:120px;resize:vertical}textarea:focus,input:focus{outline:2px solid #a35cff}
+button{display:block;width:100%;border:0;border-radius:16px;padding:16px;font-size:17px;font-weight:700;color:#fff;margin-top:14px;background:linear-gradient(90deg,#a35cff,#d63aa5)}
+button:disabled{opacity:.45}#autre{background:none;font-size:15px;font-weight:600;color:#c4b1ff;padding:10px}
+#etat{margin-top:14px;text-align:center;font-weight:600;min-height:22px}[hidden]{display:none!important}
+</style></head><body><main><div class="logo">XTRMPRO</div><h1>Envoyer mon lien à la TV</h1>
+<p id="aide">Colle le lien de ton abonnement. Il est chiffré avant de partir et n'est pas gardé sur ce téléphone.</p>
+<form id="f"><div id="m"><label for="lien">Lien M3U</label><textarea id="lien" placeholder="http://…" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea></div>
+<div id="x" hidden><label for="serveur">Serveur</label><input id="serveur" placeholder="http://…:port" inputmode="url" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+<label for="utilisateur">Utilisateur</label><input id="utilisateur" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+<label for="motDePasse">Mot de passe</label><input id="motDePasse" type="password" autocomplete="off"></div>
+<button id="b" disabled>Envoyer à la TV</button><button id="autre" type="button">J'ai plutôt des identifiants</button></form>
+<div id="etat" role="status">Connexion à la TV…</div></main>
+<script>
+const RELAIS="wss://xstrmpro-relais.mytube-28ac1b.workers.dev",$=i=>document.getElementById(i),oct=t=>new TextEncoder().encode(t);
+const CLE=(/^#([A-Za-z0-9_-]{22})$/.exec(location.hash)||[])[1];
+let secret,salon,ws,tv=false,fini=false,xtream=false,attente=null,essais=0;
+const dire=t=>{$("etat").textContent=t},sha=async t=>new Uint8Array(await crypto.subtle.digest("SHA-256",oct(t)));
+const maj=()=>{$("b").disabled=!tv||fini||!!attente};
+const presence=oui=>{tv=oui;if(!fini&&!attente)dire(oui?"● TV prête":"La TV n'est pas prête : garde le QR code affiché.");maj()};
+function relier(){
+  if(fini)return;const s=ws=new WebSocket(`${RELAIS}/salon/${salon}?role=tel`);s.binaryType="arraybuffer";
+  s.onopen=()=>{essais=0};
+  s.onmessage=async e=>{
+    if(typeof e.data==="string"){if(e.data==="tv:1"||e.data==="tv:0")presence(e.data==="tv:1");return}
+    try{const p=new Uint8Array(e.data),z=await crypto.subtle.decrypt({name:"AES-GCM",iv:p.slice(0,12),additionalData:oct("tv")},secret,p.slice(12));
+      const r=JSON.parse(await new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream("gzip"))).text());
+      if(!attente)return;clearTimeout(attente);attente=null;
+      if(r.code===200){fini=true;$("f").reset();$("f").hidden=true;$("aide").hidden=true;dire("✅ Envoyé ! Regarde la télé, elle se connecte.");s.close()}
+      else dire(JSON.parse(r.corps).erreur||"La TV n'a pas accepté ce lien.");maj()}catch{}
+  };
+  s.onclose=()=>{if(fini||ws!==s)return;presence(false);setTimeout(relier,Math.min(15000,1000*2**essais++))};
+}
+$("autre").onclick=()=>{xtream=!xtream;$("m").hidden=xtream;$("x").hidden=!xtream;$("autre").textContent=xtream?"J'ai plutôt un lien M3U":"J'ai plutôt des identifiants"};
+$("f").onsubmit=async e=>{
+  e.preventDefault();if(!tv||fini||attente)return;
+  const v=i=>$(i).value.trim(),b=xtream?{serveur:v("serveur"),utilisateur:v("utilisateur"),motDePasse:$("motDePasse").value.trim()}:{lien:v("lien")};
+  if(!/^https?:\/\/\S+$/i.test(b.lien||b.serveur||"")){dire("L'adresse doit commencer par http:// et ne pas contenir d'espace.");return}
+  if(xtream&&(!b.utilisateur||!b.motDePasse)){dire("Il manque l'utilisateur ou le mot de passe.");return}
+  dire("Envoi…");attente=setTimeout(()=>{attente=null;dire("La TV ne répond pas, réessaie.");maj()},20000);maj();
+  const iv=crypto.getRandomValues(new Uint8Array(12)),x=new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM",iv,additionalData:oct("tel")},secret,oct(JSON.stringify({n:1,c:"lien",a:{},p:true,b}))));
+  const p=new Uint8Array(12+x.length);p.set(iv);p.set(x,12);try{ws.send(p)}catch{}
+};
+(async()=>{
+  if(!CLE){dire("Scanne le QR code affiché sur la TV.");return}
+  if(!window.DecompressionStream||!crypto.subtle){dire("Ce téléphone est trop ancien : il faut iOS 16.4 ou plus récent.");return}
+  salon=[...await sha("xtrmpro-tel-salon:"+CLE)].map(o=>o.toString(16).padStart(2,"0")).join("");
+  secret=await crypto.subtle.importKey("raw",await sha("xtrmpro-tel-chiffre:"+CLE),"AES-GCM",false,["encrypt","decrypt"]);relier();
+})();
+</script></body></html>
