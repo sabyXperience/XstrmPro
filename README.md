@@ -11,6 +11,8 @@ XstrmPro ne fournit aucune chaîne : il lit ton propre abonnement (Xtream Codes 
 
 👉 **[XstrmPro.apk](https://github.com/sabyXperience/XstrmPro/releases/latest/download/XstrmPro.apk)** (dernière version)
 
+💻 **Sur un ordinateur : [XtrmPro pour Mac et Windows](https://sabyxperience.github.io/XstrmPro/ordinateur.html)**
+
 ### Installer sur un téléphone ou une tablette
 
 1. Ouvre le lien ci-dessus depuis le téléphone et télécharge le fichier.
